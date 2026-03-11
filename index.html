@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Анадырь Доставка</title>
+
+<style>
+body{font-family:Arial, sans-serif;margin:0;background:#f4f6f8;color:#222}
+header{background:#0a4a7a;color:white;padding:20px;text-align:center}
+nav{display:flex;justify-content:center;gap:20px;margin-top:10px}
+nav a{color:white;text-decoration:none;font-weight:bold}
+.hero{padding:60px 20px;text-align:center;background:#e8f1f8}
+.section{padding:40px 20px;max-width:1000px;margin:auto}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:20px}
+.card{background:white;padding:20px;border-radius:10px;box-shadow:0 4px 10px rgba(0,0,0,0.08)}
+.price{font-size:24px;font-weight:bold;margin-top:10px}
+form{display:grid;gap:15px;max-width:500px;margin:auto}
+input,textarea,select{padding:10px;border-radius:6px;border:1px solid #ccc;font-size:14px}
+button{background:#0a4a7a;color:white;padding:12px;border:none;border-radius:8px;font-size:16px;cursor:pointer}
+button:hover{background:#08395f}
+footer{background:#0a4a7a;color:white;text-align:center;padding:20px;margin-top:40px}
+</style>
+
+</head>
+<body>
+
+<header>
+<h1>🚚 Анадырь Доставка</h1>
+<p>Быстрая доставка по городу</p>
+
+<nav>
+<a href="#services">Услуги</a>
+<a href="#prices">Тарифы</a>
+<a href="#order">Заказать</a>
+</nav>
+
+</header>
+
+<section class="hero">
+<h2>Доставка по Анадырю быстро и удобно</h2>
+<p>Магазины • Аптеки • Посылки • Переезды</p>
+<button onclick="document.getElementById('order').scrollIntoView()">Заказать доставку</button>
+</section>
+
+<section class="section" id="services">
+
+<h2>Наши услуги</h2>
+
+<div class="cards">
+
+<div class="card">
+<h3>📦 Курьер</h3>
+<p>Доставка документов и вещей по городу</p>
+</div>
+
+<div class="card">
+<h3>⚡ Срочная доставка</h3>
+<p>Приоритетная быстрая доставка</p>
+</div>
+
+<div class="card">
+<h3>🛒 Доставка из магазинов</h3>
+<p>Курьер купит и привезёт товары</p>
+</div>
+
+<div class="card">
+<h3>🏠 Помощь с переездом</h3>
+<p>Перевозка вещей и помощь грузчиков</p>
+</div>
+
+</div>
+</section>
+
+<section class="section" id="prices">
+
+<h2>Тарифы</h2>
+
+<div class="cards">
+
+<div class="card">
+<h3>Курьерская доставка</h3>
+<div class="price">150 ₽</div>
+</div>
+
+<div class="card">
+<h3>Срочная доставка</h3>
+<div class="price">250 ₽</div>
+</div>
+
+<div class="card">
+<h3>Доставка из магазинов</h3>
+<div class="price">200 ₽</div>
+</div>
+
+</div>
+</section>
+
+<section class="section" id="order">
+
+<h2>Оформить заказ</h2>
+
+<form id="orderForm">
+
+<input type="text" id="name" placeholder="Ваше имя" required>
+
+<input type="tel" id="phone" placeholder="Телефон" required>
+
+<select id="service">
+<option>Выберите услугу</option>
+<option>Курьер — 150 ₽</option>
+<option>Срочная доставка — 250 ₽</option>
+<option>Доставка из магазина — 200 ₽</option>
+</select>
+
+<input type="text" id="address" placeholder="Адрес">
+
+<textarea id="details" placeholder="Что нужно доставить"></textarea>
+
+<button type="submit">Отправить заказ</button>
+
+</form>
+
+</section>
+
+<footer>
+<p>Анадырь Доставка © 2026</p>
+<p>Телефон: +7 (000) 000-00-00</p>
+</footer>
+
+<script>
+
+const TOKEN = "8545012556:AAELXe-LP1DR4A2t01ATi3zzh6TvSpnHU_I";
+const CHAT_ID = "-1003767517040";
+
+document.getElementById("orderForm").addEventListener("submit", function(e){
+
+e.preventDefault();
+
+let name = document.getElementById("name").value;
+let phone = document.getElementById("phone").value;
+let service = document.getElementById("service").value;
+let address = document.getElementById("address").value;
+let details = document.getElementById("details").value;
+
+let message =
+"🚚 Новый заказ\n\n"+
+"👤 Имя: "+name+"\n"+
+"📞 Телефон: "+phone+"\n"+
+"📦 Услуга: "+service+"\n"+
+"📍 Адрес: "+address+"\n"+
+"📝 Детали: "+details;
+
+fetch(`https://api.telegram.org/bot${TOKEN}/sendMessage`,{
+
+method:"POST",
+
+headers:{
+"Content-Type":"application/json"
+},
+
+body:JSON.stringify({
+chat_id:CHAT_ID,
+text:message
+})
+
+})
+
+.then(()=>{
+alert("Заказ отправлен!");
+document.getElementById("orderForm").reset();
+})
+
+.catch(()=>{
+alert("Ошибка отправки");
+});
+
+});
+
+</script>
+
+</body>
+</html>
